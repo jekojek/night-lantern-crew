@@ -103,6 +103,8 @@ Copy `.env.example` to `.env`. Everything is optional:
 | `SONAR_HOST_URL` | `https://sonarcloud.io` | SonarQube host. |
 | `TIRION_ENABLED` | `0` | Set `1` only when the `tirion` CLI is installed **and** a model is configured for it. |
 | `TIRION_BIN` | `tirion` | Tirion binary path. |
+| `TIRION_PROVIDER_PROFILE` | _(empty)_ | Built-in Tirion provider profile selected per launch (e.g. `lmstudio` for a local OpenAI-compatible server). |
+| `TIRION_MODEL` | _(empty)_ | Base model passed to Tirion headless (`--build-base-model`). |
 | `SAFE_FIXES` | `1` | Allow labelled deterministic safe fixes when Tirion is unavailable. |
 | `SHIFT_HOURS` / `CYCLE_MINUTES` / `RERUNS_PER_CYCLE` | `6` / `25` / `10` | Shift pacing. |
 

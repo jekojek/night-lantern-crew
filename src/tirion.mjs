@@ -27,11 +27,18 @@ export function buildTirionPrompt({ flaky, sonar }) {
   return lines.join("\n");
 }
 
-export function runTirionHeadless({ bin, cwd, prompt, timeoutMs = 20 * 60_000 }) {
+export function runTirionHeadless({ bin, cwd, prompt, timeoutMs = 20 * 60_000,
+  providerProfile = process.env.TIRION_PROVIDER_PROFILE ?? "",
+  model = process.env.TIRION_MODEL ?? "" }) {
   return new Promise((resolve) => {
-    const child = spawn(bin, ["--cd", cwd, "--format", "jsonl", "--prompt", prompt], {
-      cwd, env: { ...process.env },
-    });
+    const args = ["--cd", cwd, "--format", "jsonl"];
+    if (model) args.push("--build-base-model", model);
+    args.push("--prompt", prompt);
+    const env = { ...process.env };
+    // A built-in provider profile (e.g. a local OpenAI-compatible server)
+    // is selected per launch through the environment.
+    if (providerProfile) env.TIRION_BUILD_PROVIDER_PROFILE = providerProfile;
+    const child = spawn(bin, args, { cwd, env });
     let stdout = "", stderr = "";
     const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
     child.stdout.on("data", (d) => { stdout += d; });

@@ -107,7 +107,12 @@ while (true) {
           const res = await runTirionHeadless({ bin: cfg.tirionBin, cwd: workTarget, prompt });
           fs.writeFileSync(path.join(runDir, "tirion-transcript.jsonl"), res.stdout ?? "");
           logger.log("Fixer", "tirion_finished", { ok: res.ok, exitCode: res.exitCode ?? -1 });
-          return { path: "tirion", detail: `Tirion headless ran (exit ${res.exitCode ?? "error"})`, applied: flaky.map((f) => `handed to Tirion: ${f.name}`), promptFile: "tirion-prompt.md" };
+          if (res.ok) {
+            return { path: "tirion", detail: `Tirion headless ran (exit ${res.exitCode ?? "error"})`, applied: flaky.map((f) => `handed to Tirion: ${f.name}`), promptFile: "tirion-prompt.md" };
+          }
+          // Tirion failed (e.g. model quota): fall through to the labelled
+          // deterministic safe fixes instead of claiming Tirion's work.
+          logger.log("Fixer", "tirion_failed_fallback", { exitCode: res.exitCode ?? -1 });
         }
         logger.log("Fixer", "tirion_skipped", { reason: probe.reason });
       } else {
