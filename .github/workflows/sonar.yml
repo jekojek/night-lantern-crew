@@ -1,0 +1,20 @@
+name: SonarQube Cloud
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      # Requires the SONAR_TOKEN repository secret (created by the repo owner
+      # in SonarQube Cloud). Until then this job will fail at the scan step;
+      # the crew itself never fakes a gate result.
+      - uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io

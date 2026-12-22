@@ -1,0 +1,20 @@
+{
+  "name": "night-lantern-crew",
+  "version": "0.1.0",
+  "description": "Night Lantern Crew — an Omega agent crew that hunts flaky tests overnight, hands fixes to Tirion, and only marks work merge-ready after tests and the SonarQube quality gate pass.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "demo": "node src/main.mjs --demo",
+    "start": "node src/main.mjs",
+    "shift": "bash scripts/start-shift.sh",
+    "test": "node --test test/*.test.mjs",
+    "target:test": "node --test --test-reporter=tap target/test/*.test.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  }
+}

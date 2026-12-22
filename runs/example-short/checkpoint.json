@@ -1,0 +1,628 @@
+{
+  "runId": "example-short",
+  "startedAt": "2026-12-22T18:06:24.499Z",
+  "deadline": "2026-12-22T18:06:24.500Z",
+  "completed": {
+    "scout-1": {
+      "sonar": {
+        "available": false,
+        "reason": "SONAR_PROJECT not configured"
+      },
+      "gate": {
+        "available": false,
+        "status": "UNAVAILABLE",
+        "reason": "SONAR_PROJECT not configured"
+      },
+      "inventory": [
+        {
+          "file": "cart.test.mjs",
+          "name": "stable: totalPrice sums items"
+        },
+        {
+          "file": "cart.test.mjs",
+          "name": "stable: applyCoupon LANTERN10 takes 10% off"
+        },
+        {
+          "file": "cart.test.mjs",
+          "name": "stable: parseConfig falls back to empty object"
+        },
+        {
+          "file": "flaky.test.mjs",
+          "name": "flaky timing: quote arrives within a guessed timeout"
+        },
+        {
+          "file": "flaky.test.mjs",
+          "name": "flaky random: pickWinner returns the first name"
+        },
+        {
+          "file": "flaky.test.mjs",
+          "name": "flaky shared-state: events are recorded in call order"
+        },
+        {
+          "file": "flaky.test.mjs",
+          "name": "flaky clock: suite starts in the first half of a second"
+        }
+      ],
+      "localSmells": [
+        {
+          "rule": "todo-comment",
+          "file": "src/cart.mjs",
+          "line": 2
+        },
+        {
+          "rule": "var-declaration",
+          "file": "src/cart.mjs",
+          "line": 6
+        },
+        {
+          "rule": "var-declaration",
+          "file": "src/cart.mjs",
+          "line": 7
+        },
+        {
+          "rule": "unused-variable-hint",
+          "file": "src/cart.mjs",
+          "line": 7
+        },
+        {
+          "rule": "loose-equality",
+          "file": "src/cart.mjs",
+          "line": 9
+        },
+        {
+          "rule": "todo-comment",
+          "file": "src/cart.mjs",
+          "line": 16
+        },
+        {
+          "rule": "loose-equality",
+          "file": "src/cart.mjs",
+          "line": 17
+        },
+        {
+          "rule": "loose-equality",
+          "file": "src/cart.mjs",
+          "line": 18
+        }
+      ]
+    },
+    "hunter-1": {
+      "reruns": 12,
+      "stats": [
+        {
+          "name": "flaky random: pickWinner returns the first name",
+          "runs": 12,
+          "passes": 4,
+          "fails": 8,
+          "failRate": 0.6666666666666666,
+          "flaky": true,
+          "alwaysFailing": false,
+          "wilson95": [
+            0.3906175873976139,
+            0.8618821601026385
+          ]
+        },
+        {
+          "name": "flaky shared-state: events are recorded in call order",
+          "runs": 12,
+          "passes": 6,
+          "fails": 6,
+          "failRate": 0.5,
+          "flaky": true,
+          "alwaysFailing": false,
+          "wilson95": [
+            0.2537781703934222,
+            0.7462218296065778
+          ]
+        },
+        {
+          "name": "flaky clock: suite starts in the first half of a second",
+          "runs": 12,
+          "passes": 8,
+          "fails": 4,
+          "failRate": 0.3333333333333333,
+          "flaky": true,
+          "alwaysFailing": false,
+          "wilson95": [
+            0.13811783989736134,
+            0.609382412602386
+          ]
+        },
+        {
+          "name": "flaky timing: quote arrives within a guessed timeout",
+          "runs": 12,
+          "passes": 8,
+          "fails": 4,
+          "failRate": 0.3333333333333333,
+          "flaky": true,
+          "alwaysFailing": false,
+          "wilson95": [
+            0.13811783989736134,
+            0.609382412602386
+          ]
+        },
+        {
+          "name": "stable: applyCoupon LANTERN10 takes 10% off",
+          "runs": 12,
+          "passes": 12,
+          "fails": 0,
+          "failRate": 0,
+          "flaky": false,
+          "alwaysFailing": false,
+          "wilson95": [
+            0,
+            0.2425007574992425
+          ]
+        },
+        {
+          "name": "stable: parseConfig falls back to empty object",
+          "runs": 12,
+          "passes": 12,
+          "fails": 0,
+          "failRate": 0,
+          "flaky": false,
+          "alwaysFailing": false,
+          "wilson95": [
+            0,
+            0.2425007574992425
+          ]
+        },
+        {
+          "name": "stable: totalPrice sums items",
+          "runs": 12,
+          "passes": 12,
+          "fails": 0,
+          "failRate": 0,
+          "flaky": false,
+          "alwaysFailing": false,
+          "wilson95": [
+            0,
+            0.2425007574992425
+          ]
+        }
+      ]
+    },
+    "fixer-1": {
+      "path": "deterministic-safe-fixes",
+      "detail": "Tirion unavailable, so only pre-approved deterministic safe fixes were applied to the working copy (labelled, not Tirion's work). The exact Tirion prompt is saved for when a model is configured.",
+      "applied": [
+        "timing: await fetchQuote with seeded latency instead of racing a guessed timeout",
+        "random: inject seeded RNG into pickWinner",
+        "shared-state: await all recordEvent writes, assert settled set not arrival order",
+        "clock: drop wall-clock position assertion"
+      ],
+      "promptFile": "tirion-prompt.md"
+    },
+    "verifier-1": {
+      "reruns": 6,
+      "allPassRuns": 6,
+      "gateAfter": {
+        "available": false,
+        "status": "UNAVAILABLE",
+        "reason": "SONAR_PROJECT not configured"
+      },
+      "merge": {
+        "ready": false,
+        "reason": "quality gate unavailable (SONAR_PROJECT not configured) — awaiting gate"
+      }
+    },
+    "reporter-1": {
+      "report": "morning-report.md",
+      "dashboard": "dashboard.html"
+    }
+  },
+  "data": {
+    "hunter-progress-1": {
+      "runs": [
+        {
+          "at": "2026-12-22T18:06:27.503Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": false
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": false
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": false
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:27.853Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": true
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": false
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": false
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": false
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:28.173Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": true
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": false
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": true
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:28.510Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": false
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": false
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": false
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:28.847Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": true
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": false
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": false
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": false
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:29.173Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": false
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": true
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": true
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:29.557Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": false
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": true
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": true
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:29.908Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": true
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": false
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": false
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": false
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:30.247Z",
+          "exitCode": 0,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": true
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": true
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": true
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:30.562Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": true
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": false
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": true
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:30.869Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": true
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": true
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": true
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": false
+            }
+          ]
+        },
+        {
+          "at": "2026-12-22T18:06:31.181Z",
+          "exitCode": 1,
+          "results": [
+            {
+              "name": "stable: totalPrice sums items",
+              "ok": true
+            },
+            {
+              "name": "stable: applyCoupon LANTERN10 takes 10% off",
+              "ok": true
+            },
+            {
+              "name": "stable: parseConfig falls back to empty object",
+              "ok": true
+            },
+            {
+              "name": "flaky timing: quote arrives within a guessed timeout",
+              "ok": true
+            },
+            {
+              "name": "flaky random: pickWinner returns the first name",
+              "ok": false
+            },
+            {
+              "name": "flaky shared-state: events are recorded in call order",
+              "ok": false
+            },
+            {
+              "name": "flaky clock: suite starts in the first half of a second",
+              "ok": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

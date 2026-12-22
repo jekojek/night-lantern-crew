@@ -1,0 +1,45 @@
+{"ts":"2026-12-22T18:06:24.500Z","agent":"crew","event":"run_started","runId":"example-short","mode":"demo","model":"echo","deadline":"2026-12-22T18:06:24.500Z","completedSteps":0}
+{"ts":"2026-12-22T18:06:26.440Z","agent":"crew","event":"omega_ready","model":"echo","agents":"Scout,Hunter,Fixer,Verifier,Reporter"}
+{"ts":"2026-12-22T18:06:26.440Z","agent":"Scout","event":"step_started","step":"scout-1"}
+{"ts":"2026-12-22T18:06:26.442Z","agent":"Scout","event":"scout_done","tests":7,"localSmells":8,"sonar":"SONAR_PROJECT not configured","gate":"UNAVAILABLE"}
+{"ts":"2026-12-22T18:06:26.443Z","agent":"Scout","event":"step_completed","step":"scout-1"}
+{"ts":"2026-12-22T18:06:27.063Z","agent":"Scout","event":"omega_agent_run","content":"Echo: Scout: read SonarQube issues and inventory the target test suite. Result: {\"sonar\":{\"available\":false,\"reason\":\"SONAR_PROJECT not configured\"},\"gate\":{\"available\":false,\"status\":\"UNAVAILABLE\",\"r","memoriesWritten":2,"memoriesRecalled":0}
+{"ts":"2026-12-22T18:06:27.063Z","agent":"Hunter","event":"step_started","step":"hunter-1"}
+{"ts":"2026-12-22T18:06:27.504Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":1,"of":12,"failed":3}
+{"ts":"2026-12-22T18:06:27.854Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":2,"of":12,"failed":3}
+{"ts":"2026-12-22T18:06:28.174Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":3,"of":12,"failed":1}
+{"ts":"2026-12-22T18:06:28.510Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":4,"of":12,"failed":3}
+{"ts":"2026-12-22T18:06:28.848Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":5,"of":12,"failed":3}
+{"ts":"2026-12-22T18:06:29.173Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":6,"of":12,"failed":1}
+{"ts":"2026-12-22T18:06:29.558Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":7,"of":12,"failed":1}
+{"ts":"2026-12-22T18:06:29.909Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":8,"of":12,"failed":3}
+{"ts":"2026-12-22T18:06:30.248Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":9,"of":12,"failed":0}
+{"ts":"2026-12-22T18:06:30.563Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":10,"of":12,"failed":1}
+{"ts":"2026-12-22T18:06:30.870Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":11,"of":12,"failed":1}
+{"ts":"2026-12-22T18:06:31.182Z","agent":"Hunter","event":"suite_rerun","cycle":1,"rerun":12,"of":12,"failed":2}
+{"ts":"2026-12-22T18:06:31.183Z","agent":"Hunter","event":"flaky_found","test":"flaky random: pickWinner returns the first name","fails":"8/12"}
+{"ts":"2026-12-22T18:06:31.183Z","agent":"Hunter","event":"flaky_found","test":"flaky shared-state: events are recorded in call order","fails":"6/12"}
+{"ts":"2026-12-22T18:06:31.183Z","agent":"Hunter","event":"flaky_found","test":"flaky clock: suite starts in the first half of a second","fails":"4/12"}
+{"ts":"2026-12-22T18:06:31.183Z","agent":"Hunter","event":"flaky_found","test":"flaky timing: quote arrives within a guessed timeout","fails":"4/12"}
+{"ts":"2026-12-22T18:06:31.184Z","agent":"Hunter","event":"step_completed","step":"hunter-1"}
+{"ts":"2026-12-22T18:06:31.291Z","agent":"Hunter","event":"omega_agent_run","content":"Echo: Hunter: rerun the suite 12 times and rank flaky tests. Result: {\"reruns\":12,\"stats\":[{\"name\":\"flaky random: pickWinner returns the first name\",\"runs\":12,\"passes\":4,\"fails\":8,\"failRate\":0.6666666","memoriesWritten":2,"memoriesRecalled":0}
+{"ts":"2026-12-22T18:06:31.291Z","agent":"Fixer","event":"step_started","step":"fixer-1"}
+{"ts":"2026-12-22T18:06:31.293Z","agent":"Fixer","event":"tirion_skipped","reason":"TIRION_ENABLED is not 1 (no Tirion model configured in this environment)"}
+{"ts":"2026-12-22T18:06:31.293Z","agent":"Fixer","event":"deterministic_safe_fixes_applied","count":4}
+{"ts":"2026-12-22T18:06:31.294Z","agent":"Fixer","event":"step_completed","step":"fixer-1"}
+{"ts":"2026-12-22T18:06:31.389Z","agent":"Fixer","event":"omega_agent_run","content":"Echo: Fixer: hand the flaky fixes to Tirion headless if available. Result: {\"path\":\"deterministic-safe-fixes\",\"detail\":\"Tirion unavailable, so only pre-approved deterministic safe fixes were applied t","memoriesWritten":2,"memoriesRecalled":0}
+{"ts":"2026-12-22T18:06:31.389Z","agent":"Verifier","event":"step_started","step":"verifier-1"}
+{"ts":"2026-12-22T18:06:31.682Z","agent":"Verifier","event":"verify_rerun","cycle":1,"rerun":1,"of":6,"failed":0}
+{"ts":"2026-12-22T18:06:31.989Z","agent":"Verifier","event":"verify_rerun","cycle":1,"rerun":2,"of":6,"failed":0}
+{"ts":"2026-12-22T18:06:32.300Z","agent":"Verifier","event":"verify_rerun","cycle":1,"rerun":3,"of":6,"failed":0}
+{"ts":"2026-12-22T18:06:32.621Z","agent":"Verifier","event":"verify_rerun","cycle":1,"rerun":4,"of":6,"failed":0}
+{"ts":"2026-12-22T18:06:32.908Z","agent":"Verifier","event":"verify_rerun","cycle":1,"rerun":5,"of":6,"failed":0}
+{"ts":"2026-12-22T18:06:33.220Z","agent":"Verifier","event":"verify_rerun","cycle":1,"rerun":6,"of":6,"failed":0}
+{"ts":"2026-12-22T18:06:33.220Z","agent":"Verifier","event":"verdict","allPassRuns":6,"reruns":6,"gate":"UNAVAILABLE","mergeReady":false,"reason":"quality gate unavailable (SONAR_PROJECT not configured) — awaiting gate"}
+{"ts":"2026-12-22T18:06:33.221Z","agent":"Verifier","event":"step_completed","step":"verifier-1"}
+{"ts":"2026-12-22T18:06:33.463Z","agent":"Verifier","event":"omega_agent_run","content":"Echo: Verifier: rerun the fixed copy and check the SonarQube quality gate. Result: {\"reruns\":6,\"allPassRuns\":6,\"gateAfter\":{\"available\":false,\"status\":\"UNAVAILABLE\",\"reason\":\"SONAR_PROJECT not configu","memoriesWritten":2,"memoriesRecalled":0}
+{"ts":"2026-12-22T18:06:33.464Z","agent":"Reporter","event":"step_started","step":"reporter-1"}
+{"ts":"2026-12-22T18:06:33.465Z","agent":"Reporter","event":"morning_report_written","file":"runs/example-short/morning-report.md"}
+{"ts":"2026-12-22T18:06:33.466Z","agent":"Reporter","event":"step_completed","step":"reporter-1"}
+{"ts":"2026-12-22T18:06:33.617Z","agent":"Reporter","event":"omega_agent_run","content":"Echo: Reporter: write the honest Morning Report and dashboard. Result: {\"report\":\"morning-report.md\",\"dashboard\":\"dashboard.html\"}","memoriesWritten":2,"memoriesRecalled":0}
+{"ts":"2026-12-22T18:06:33.618Z","agent":"crew","event":"run_finished","runId":"example-short","cycles":1,"mergeReady":false,"report":"runs/example-short/morning-report.md"}

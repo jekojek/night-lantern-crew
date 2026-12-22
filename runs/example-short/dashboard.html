@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Lantern Crew — Morning Dashboard</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8}
+main{max-width:900px;margin:0 auto;padding:32px 20px}
+h1{font-size:28px} .sub{color:#9aa7c7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0}
+.card{background:#151c36;border:1px solid #26315c;border-radius:14px;padding:16px}
+.card b{font-size:26px;display:block} .card span{color:#9aa7c7;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#121936;border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #26315c;font-size:14px}
+.bar{background:#26315c;border-radius:6px;height:10px;min-width:90px}.bar span{display:block;height:100%;background:#f5a623;border-radius:6px}
+.note{background:#151c36;border-left:4px solid #f5a623;padding:14px 16px;border-radius:8px;margin-top:20px}
+</style></head><body><main>
+<h1>🏮 Night Lantern Crew — Morning Dashboard</h1>
+<p class="sub">Run <code>example-short</code> · 2026-12-22T18:06:24.499Z → 2026-12-22T18:06:33.464Z · Omega model <code>echo</code></p>
+<div class="cards">
+<div class="card"><b>12</b><span>suite reruns by Hunter</span></div>
+<div class="card"><b>4</b><span>flaky tests found</span></div>
+<div class="card"><b>6/6</b><span>green runs after fixes</span></div>
+<div class="card"><b>NO</b><span>merge-ready (quality gate unavailable (SONAR_PROJECT not configured) — awaiting gate)</span></div>
+<div class="card"><b>UNAVAILABLE → UNAVAILABLE</b><span>SonarQube quality gate</span></div>
+<div class="card"><b>deterministic-safe-fixes</b><span>fixer path</span></div>
+</div>
+<h2>Flaky ranking</h2>
+<table><tr><th>Test</th><th>Fails</th><th></th><th>Fail rate</th><th>Verdict</th></tr>
+    <tr><td>flaky random: pickWinner returns the first name</td><td>8/12</td>
+    <td><div class="bar"><span style="width:67%"></span></div></td>
+    <td>67%</td><td>🟠 flaky</td></tr>
+    <tr><td>flaky shared-state: events are recorded in call order</td><td>6/12</td>
+    <td><div class="bar"><span style="width:50%"></span></div></td>
+    <td>50%</td><td>🟠 flaky</td></tr>
+    <tr><td>flaky clock: suite starts in the first half of a second</td><td>4/12</td>
+    <td><div class="bar"><span style="width:33%"></span></div></td>
+    <td>33%</td><td>🟠 flaky</td></tr>
+    <tr><td>flaky timing: quote arrives within a guessed timeout</td><td>4/12</td>
+    <td><div class="bar"><span style="width:33%"></span></div></td>
+    <td>33%</td><td>🟠 flaky</td></tr>
+    <tr><td>stable: applyCoupon LANTERN10 takes 10% off</td><td>0/12</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr>
+    <tr><td>stable: parseConfig falls back to empty object</td><td>0/12</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr>
+    <tr><td>stable: totalPrice sums items</td><td>0/12</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr></table>
+<div class="note"><strong>Needs a human:</strong><ul><li>Connect SonarQube Cloud (set SONAR_PROJECT) — currently: SONAR_PROJECT not configured. Until the gate is OK the crew will not mark anything merge-ready.</li><li>Configure a model for Tirion and set TIRION_ENABLED=1 so the Fixer hands work to Tirion headless (prompt already prepared in tirion-prompt.md).</li><li>Review the working copy in runs/example-short/work-target — not merge-ready yet: quality gate unavailable (SONAR_PROJECT not configured) — awaiting gate.</li></ul>
+<p>The crew never merges. Merge only after tests pass <em>and</em> the SonarQube quality gate is OK.</p></div>
+</main></body></html>
