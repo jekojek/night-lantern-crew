@@ -68,6 +68,7 @@ let cycle = 0;
 let lastReportData = null;
 while (true) {
   cycle += 1;
+  const replayingCompletedCycle = checkpoint.isDone(`reporter-${cycle}`); // Nadia #5
   const scout = await step(`scout-${cycle}`, "Scout",
     "Scout: read SonarQube issues and inventory the target test suite.",
     async () => {
@@ -113,6 +114,7 @@ while (true) {
           // Tirion failed (e.g. model quota): fall through to the labelled
           // deterministic safe fixes instead of claiming Tirion's work.
           logger.log("Fixer", "tirion_failed_fallback", { exitCode: res.exitCode ?? -1 });
+          copyTarget(cfg.targetDir, workTarget); // Nadia #4: drop partial Tirion edits before fallback
         }
         logger.log("Fixer", "tirion_skipped", { reason: probe.reason });
       } else {
@@ -137,8 +139,10 @@ while (true) {
       const reruns = Math.max(5, Math.floor(cfg.rerunsPerCycle / 2));
       let allPassRuns = 0;
       for (let i = 0; i < reruns; i += 1) {
-        const { results } = await runSuiteOnce(workTarget);
-        if (results.every((r) => r.ok)) allPassRuns += 1;
+        const { exitCode, results } = await runSuiteOnce(workTarget);
+        // Nadia audit #1: a timed-out/crashed suite yields [] and
+        // [].every() is true — never count that as green.
+        if (exitCode === 0 && results.length > 0 && results.every((r) => r.ok)) allPassRuns += 1;
         logger.log("Verifier", "verify_rerun", { cycle, rerun: i + 1, of: reruns, failed: results.filter((r) => !r.ok).length });
       }
       const gateAfter = await sonarQualityGate(cfg);
@@ -175,6 +179,7 @@ while (true) {
     });
 
   if (cfg.demo || Date.now() >= deadline) break;
+  if (replayingCompletedCycle) continue; // Nadia #5: no pacing sleep on resume replay
   // Pace the shift: heartbeat every minute until the next cycle or deadline.
   const nextCycleAt = Math.min(deadline, Date.now() + cfg.cycleMinutes * 60_000);
   logger.log("crew", "cycle_sleep", { cycle, nextCycleAt: new Date(nextCycleAt).toISOString() });

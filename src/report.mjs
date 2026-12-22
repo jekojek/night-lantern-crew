@@ -56,13 +56,13 @@ export function dashboardHtml(d) {
 <style>
 body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8}
 main{max-width:900px;margin:0 auto;padding:32px 20px}
-h1{font-size:28px} .sub{color:#9aa7c7}
+h1{font-size:32px;font-weight:750} .sub{color:#BBC8E5}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0}
-.card{background:#151c36;border:1px solid #26315c;border-radius:14px;padding:16px}
-.card b{font-size:26px;display:block} .card span{color:#9aa7c7;font-size:13px}
+.card{background:#192442;border:1px solid #40547D;border-radius:14px;padding:18px}
+.card b{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere} .card span{color:#BBC8E5;font-size:13px}
 table{width:100%;border-collapse:collapse;background:#121936;border-radius:14px;overflow:hidden}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #26315c;font-size:14px}
-.bar{background:#26315c;border-radius:6px;height:10px;min-width:90px}.bar span{display:block;height:100%;background:#f5a623;border-radius:6px}
+.bar{background:#26315c;border-radius:6px;height:12px;min-width:90px}.bar span{display:block;height:100%;background:#f5a623;border-radius:6px}
 .note{background:#151c36;border-left:4px solid #f5a623;padding:14px 16px;border-radius:8px;margin-top:20px}
 </style></head><body><main>
 <h1>🏮 Night Lantern Crew — Morning Dashboard</h1>

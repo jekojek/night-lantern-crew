@@ -9,7 +9,7 @@ export function runSuiteOnce(targetDir, timeoutMs = 60_000) {
     .map((f) => path.join(testDir, f));
   return new Promise((resolve) => {
     const child = spawn(process.execPath, ["--test", "--test-reporter=tap", ...files], {
-      cwd: targetDir, env: { ...process.env, OMEGA_TELEMETRY: "0" },
+      cwd: targetDir, env: { PATH: process.env.PATH, HOME: process.env.HOME, OMEGA_TELEMETRY: "0" } // Nadia #3: no secrets to target tests,
     });
     let out = "";
     const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
