@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Lantern Crew — Morning Dashboard</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8}
+main{max-width:900px;margin:0 auto;padding:32px 20px}
+h1{font-size:32px;font-weight:750} .sub{color:#BBC8E5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0}
+.card{background:#192442;border:1px solid #40547D;border-radius:14px;padding:18px}
+.card b{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere} .card span{color:#BBC8E5;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#121936;border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #26315c;font-size:14px}
+.bar{background:#26315c;border-radius:6px;height:12px;min-width:90px}.bar span{display:block;height:100%;background:#f5a623;border-radius:6px}
+.note{background:#151c36;border-left:4px solid #f5a623;padding:14px 16px;border-radius:8px;margin-top:20px}
+</style></head><body><main>
+<h1>🏮 Night Lantern Crew — Morning Dashboard</h1>
+<p class="sub">Run <code>shift-2026-12-23</code> · 2026-12-22T19:49:32.743Z → 2026-12-23T01:46:17.856Z · Omega model <code>openai:gemini-3.1-flash-lite-preview</code> · resumed from checkpoint</p>
+<div class="cards">
+<div class="card"><b>180</b><span>suite reruns by Hunter</span></div>
+<div class="card"><b>0</b><span>flaky tests found</span></div>
+<div class="card"><b>5/5</b><span>green runs after fixes</span></div>
+<div class="card"><b>YES</b><span>merge-ready (tests pass and SonarQube quality gate is OK)</span></div>
+<div class="card"><b>OK → OK</b><span>SonarQube quality gate</span></div>
+<div class="card"><b>deterministic-safe-fixes</b><span>fixer path</span></div>
+</div>
+<h2>Flaky ranking</h2>
+<table><tr><th>Test</th><th>Fails</th><th></th><th>Fail rate</th><th>Verdict</th></tr>
+    <tr><td>flaky clock: suite starts in the first half of a second</td><td>0/180</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr>
+    <tr><td>flaky random: pickWinner returns the first name</td><td>0/180</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr>
+    <tr><td>flaky shared-state: events are recorded in call order</td><td>0/180</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr>
+    <tr><td>flaky timing: quote arrives within a guessed timeout</td><td>0/180</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr>
+    <tr><td>stable: applyCoupon LANTERN10 takes 10% off</td><td>0/180</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr>
+    <tr><td>stable: parseConfig falls back to empty object</td><td>0/180</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr>
+    <tr><td>stable: totalPrice sums items</td><td>0/180</td>
+    <td><div class="bar"><span style="width:0%"></span></div></td>
+    <td>0%</td><td>🟢 stable</td></tr></table>
+<div class="note"><strong>Needs a human:</strong><ul><li>Configure a model for Tirion and set TIRION_ENABLED=1 so the Fixer hands work to Tirion headless (prompt already prepared in tirion-prompt.md).</li></ul>
+<p>The crew never merges. Merge only after tests pass <em>and</em> the SonarQube quality gate is OK.</p></div>
+</main></body></html>
